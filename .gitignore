@@ -1,0 +1,13 @@
+# Python
+.venv/
+.uv-cache/
+__pycache__/
+
+# Downloaded model, images and the saved index stay on this computer
+models/
+sample_images/
+index/
+
+# Office temporary files
+~$*
+.~lock.*

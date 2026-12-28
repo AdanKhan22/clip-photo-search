@@ -1,0 +1,117 @@
+{
+  "images": 200,
+  "random_guess": {
+    "top1": 0.005,
+    "top5": 0.025,
+    "top10": 0.05,
+    "mrr": 0.0294
+  },
+  "settings": {
+    "crop+plain": {
+      "all": {
+        "queries": 200,
+        "top1": 0.735,
+        "top5": 0.97,
+        "top10": 0.99,
+        "mrr": 0.8378
+      },
+      "photos": {
+        "queries": 160,
+        "top1": 0.7125,
+        "top5": 0.975,
+        "top10": 0.9938,
+        "mrr": 0.8264
+      },
+      "screenshots": {
+        "queries": 40,
+        "top1": 0.825,
+        "top5": 0.95,
+        "top10": 0.975,
+        "mrr": 0.8835
+      }
+    },
+    "crop+photo": {
+      "all": {
+        "queries": 200,
+        "top1": 0.72,
+        "top5": 0.97,
+        "top10": 0.99,
+        "mrr": 0.8249
+      },
+      "photos": {
+        "queries": 160,
+        "top1": 0.7125,
+        "top5": 0.975,
+        "top10": 0.9938,
+        "mrr": 0.8215
+      },
+      "screenshots": {
+        "queries": 40,
+        "top1": 0.75,
+        "top5": 0.95,
+        "top10": 0.975,
+        "mrr": 0.8382
+      }
+    },
+    "pad+plain": {
+      "all": {
+        "queries": 200,
+        "top1": 0.735,
+        "top5": 0.965,
+        "top10": 0.985,
+        "mrr": 0.8341
+      },
+      "photos": {
+        "queries": 160,
+        "top1": 0.7063,
+        "top5": 0.9563,
+        "top10": 0.9812,
+        "mrr": 0.814
+      },
+      "screenshots": {
+        "queries": 40,
+        "top1": 0.85,
+        "top5": 1.0,
+        "top10": 1.0,
+        "mrr": 0.9146
+      }
+    },
+    "pad+photo": {
+      "all": {
+        "queries": 200,
+        "top1": 0.71,
+        "top5": 0.975,
+        "top10": 0.985,
+        "mrr": 0.8182
+      },
+      "photos": {
+        "queries": 160,
+        "top1": 0.7,
+        "top5": 0.9688,
+        "top10": 0.9812,
+        "mrr": 0.81
+      },
+      "screenshots": {
+        "queries": 40,
+        "top1": 0.75,
+        "top5": 1.0,
+        "top10": 1.0,
+        "mrr": 0.8508
+      }
+    }
+  },
+  "index_seconds": {
+    "crop": 12.9,
+    "pad": 11.9
+  },
+  "search_ms": {
+    "median": 18.2,
+    "slowest_5_percent": 26.0
+  },
+  "computer": {
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "threads": 8,
+    "device": "cpu",
+    "torch": "2.16.0+cpu"
+  }
+}

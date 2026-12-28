@@ -1,0 +1,40 @@
+GIMP-3.png
+Blender 28 Editing Workspace.png
+Blender 4.4-splash screen.png
+Blender 4.5.1 startup screen.png
+Blender Benchmark classroom screenshot.png
+Blender shader node editor showcasing a Moldy Gold Materiel.png
+Acid3 Mozilla Firefox test.png
+Firefox 146.0.1 on Windows 11 screenshot.webp
+Firefox for Android 158.0.1 screenshot.webp
+Phoenix 0.1.png
+Mozilla-thunderbird--dark-mode--emails-screen--without-tabs.png
+Thunderbird on Ubuntu.jpg
+Kde-system-settings.png
+Audacity version 4.0.png
+Stellarium 0.10.1 - Constellation art - English.png
+Stellarium Mars.png
+Stellarium Night Mode.png
+Inkscape 1.4 screenshot.webp
+VLC 3.0.21 on Debian - KDE.png
+VLC screenshot for Android.png
+0 A.D. alpha 25 - playing as Spartans.jpg
+Krita 5.0.0 screenshot.png
+Krita 5.0 right-click hud popup-palette.png
+Krita resource manager.png
+GNOME Terminal 3.32 quit warning screenshot.png
+GNOME Terminal 3.43.png
+Linux command-line. Bash. GNOME Terminal. screenshot.png
+Print composer in QGIS.png
+QGIS screenshot.webp
+KiCad 3D Viewer Render Screenshot RP2350 Expansion Card.png
+KiCad V6 PCB.png
+KiCad V6 SCH.png
+Scratch 3 Extensions Page.png
+Scratch editor screenshot.png
+Split-screen 4-player multiplayer in SuperTuxKart (2017, 0.9.3).png
+SuperTuxKart kart selection screen 2018.png
+LibreOffice 7.2.4.1 Writer screenshot.png
+LibreOffice 7.2.4.1 Calc with csv screenshot.png
+Godot 4.6.png
+KDE Plasma 5 Lockscreen.png

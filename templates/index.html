@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo and Screenshot Search</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 "Segoe UI", Arial, sans-serif; color: #1d2b2a; background: #f4f7f6; }
+  main { max-width: 1160px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { margin: 0; font-size: 28px; }
+  .intro { margin: 2px 0 20px; color: #4d5f5d; }
+  form { display: flex; gap: 10px; margin-bottom: 10px; }
+  input { flex: 1; min-width: 0; padding: 10px 14px; font: inherit; border: 1px solid #a9b9b6; border-radius: 8px; background: #fff; }
+  #searchForm input { padding: 14px 16px; font-size: 19px; }
+  button { padding: 10px 20px; font: inherit; font-weight: 600; color: #fff; background: #0b6b62; border: 0; border-radius: 8px; cursor: pointer; }
+  button:hover { background: #084f49; }
+  button:disabled { background: #8aa19e; cursor: default; }
+  input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #f2a33a; outline-offset: 2px; }
+  label { display: block; margin: 14px 0 4px; font-weight: 600; }
+  #message { min-height: 26px; color: #4d5f5d; }
+  #message.error { color: #a4231a; }
+  #results { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; padding: 0; margin: 12px 0 0; list-style: none; }
+  #results a { display: block; height: 100%; overflow: hidden; color: inherit; text-decoration: none; background: #fff; border: 1px solid #d5dfdd; border-radius: 10px; }
+  #results a:hover { border-color: #0b6b62; }
+  #results img { display: block; width: 100%; height: 180px; object-fit: contain; background: #e6eceb; }
+  .info { display: flex; gap: 8px; padding: 8px 12px; font-size: 14px; }
+  .rank { font-weight: 700; color: #0b6b62; }
+  .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Photo and Screenshot Search</h1>
+  <p class="intro">Describe an image in plain words. Everything runs on this computer.</p>
+
+  <form id="folderForm">
+    <input id="folder" aria-label="Folder of images" placeholder="Folder of images, for example D:\Pictures" value="{{ folder }}">
+    <button id="indexButton">Index folder</button>
+  </form>
+  <form id="searchForm">
+    <input id="query" aria-label="Description of the image" placeholder="Describe the image you want" autofocus>
+    <button>Search</button>
+  </form>
+
+  <div id="message" role="status">{% if count %}{{ count }} images ready to search{% else %}Choose a folder to index first{% endif %}</div>
+  <ol id="results"></ol>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function say(text, isError = false) {
+  $("message").textContent = text;
+  $("message").className = isError ? "error" : "";
+}
+
+$("folderForm").onsubmit = async event => {
+  event.preventDefault();
+  $("indexButton").disabled = true;
+  const reply = await fetch("/index", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ folder: $("folder").value }),
+  });
+  if (!reply.ok) {
+    say((await reply.json()).error, true);
+    $("indexButton").disabled = false;
+    return;
+  }
+  $("results").replaceChildren();
+  say("Starting...");
+  checkProgress();
+};
+
+async function checkProgress() {
+  const state = await (await fetch("/status")).json();
+  if (state.running) {
+    say(`Indexing ${state.done} of ${state.total} images...`);
+    setTimeout(checkProgress, 500);
+    return;
+  }
+  say(state.error || state.message, Boolean(state.error));
+  $("indexButton").disabled = false;
+}
+
+$("searchForm").onsubmit = async event => {
+  event.preventDefault();
+  const reply = await fetch("/search?q=" + encodeURIComponent($("query").value));
+  const data = await reply.json();
+  if (!reply.ok) { say(data.error, true); return; }
+  say(`Best ${data.results.length} matches, found in ${data.ms} ms`);
+  $("results").replaceChildren(...data.results.map(showResult));
+};
+
+function showResult(item, position) {
+  const li = document.createElement("li");
+  const link = document.createElement("a");
+  link.href = "/image/" + item.id;
+  link.target = "_blank";
+  link.title = item.path;
+  const img = document.createElement("img");
+  img.src = link.href;
+  img.alt = item.name;
+  const info = document.createElement("div");
+  info.className = "info";
+  for (const [name, text] of [["rank", "#" + (position + 1)], ["name", item.name], ["score", item.score.toFixed(3)]]) {
+    const span = document.createElement("span");
+    span.className = name;
+    span.textContent = text;   // textContent keeps odd file names from running as code
+    info.append(span);
+  }
+  link.append(img, info);
+  li.append(link);
+  return li;
+}
+</script>
+</body>
+</html>
